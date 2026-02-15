@@ -1,0 +1,1153 @@
+/* Manage Applicants Specific Styles */
+:root {
+    --hospital-blue-50: #f0f9ff;
+    --hospital-blue-100: #e0f2fe;
+    --hospital-blue-200: #bae6fd;
+    --hospital-blue-300: #7dd3fc;
+    --hospital-blue-400: #38bdf8;
+    --hospital-blue-500: #0ea5e9;
+    --hospital-blue-600: #0284c7;
+    --hospital-blue-700: #0369a1;
+    --hospital-blue-800: #075985;
+    --hospital-blue-900: #0c4a6e;
+    --success-green: #10b981;
+    --warning-orange: #f59e0b;
+    --error-red: #ef4444;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+}
+
+/* ==================== EMERGENCY PROFILE SECTION ==================== */
+.emergency-profile {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px solid var(--warning-orange);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.emergency-profile:hover {
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.15);
+    transform: translateY(-2px);
+}
+
+/* ==================== APPLICANT CARDS ==================== */
+.applicant-card {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    border: 2px solid var(--hospital-blue-200);
+    margin-bottom: 1rem;
+    height: 100%;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.applicant-card:hover {
+    border-color: var(--hospital-blue-600);
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.12);
+    transform: translateY(-2px);
+}
+
+.applicant-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--hospital-blue-600), var(--hospital-blue-400));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.applicant-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* ==================== STATUS BADGES ==================== */
+.status-badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.status-pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.status-verified {
+    background: rgba(16, 185, 129, 0.15);
+    color: #0b7b5c;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ==================== ORGAN BADGES ==================== */
+.organ-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-right: 0.25rem;
+}
+
+.organ-badge-kidney {
+    background: rgba(2, 132, 199, 0.15);
+    color: var(--hospital-blue-600);
+    border: 1px solid rgba(2, 132, 199, 0.3);
+}
+
+.organ-badge-liver {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success-green);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.organ-badge-heart {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--error-red);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.organ-badge-lungs {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.organ-badge-pancreas {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-orange);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.organ-badge-cornea {
+    background: rgba(107, 114, 128, 0.15);
+    color: var(--gray-600);
+    border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+/* ==================== ORGAN CHIPS - NO ICONS ==================== */
+.organ-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    justify-content: center;
+}
+
+.organ-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.organ-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.organ-chip.selected {
+    border: 2px solid var(--hospital-blue-600);
+    background: white !important;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+}
+
+.organ-chip-kidney {
+    background: rgba(2, 132, 199, 0.1);
+    color: var(--hospital-blue-600);
+}
+
+.organ-chip-liver {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-green);
+}
+
+.organ-chip-heart {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--error-red);
+}
+
+.organ-chip-lungs {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.organ-chip-pancreas {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning-orange);
+}
+
+.organ-chip-cornea {
+    background: rgba(107, 114, 128, 0.1);
+    color: var(--gray-600);
+}
+
+/* ==================== ACCORDION STYLES - FIXED ARROWS ==================== */
+.accordion {
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.accordion-item {
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 0.75rem !important;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background: white;
+}
+
+.accordion-header {
+    margin: 0;
+    background: var(--hospital-blue-50);
+}
+
+.accordion-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--hospital-blue-700);
+    text-align: left;
+    background-color: var(--hospital-blue-50);
+    border: 0;
+    border-radius: 0;
+    overflow-anchor: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--hospital-blue-800);
+    background-color: var(--hospital-blue-100);
+    box-shadow: inset 0 -2px 0 var(--hospital-blue-200);
+}
+
+.accordion-button:focus {
+    z-index: 3;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+    border-color: var(--hospital-blue-200);
+}
+
+/* Arrow styling - FIXED */
+.accordion-button::after {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: auto;
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230284c7'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+    transition: transform 0.2s ease-in-out;
+}
+
+.accordion-button:not(.collapsed)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230284c7'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    transform: rotate(-180deg);
+}
+
+.accordion-body {
+    padding: 1.75rem;
+    background: white;
+}
+
+/* ==================== ORGAN FORM CARDS ==================== */
+.organ-form-card {
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1rem;
+}
+
+.organ-form-card .accordion-item {
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 0.75rem !important;
+    overflow: hidden;
+}
+
+.organ-form-card .accordion-button {
+    padding: 1rem 1.25rem;
+}
+
+.organ-form-card .accordion-body {
+    padding: 1.75rem;
+    background: white;
+}
+
+/* ==================== VERIFIED BY SECTION ==================== */
+.verified-by-section {
+    background: var(--gray-50);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--gray-200);
+    width: 100%;
+}
+
+.verified-by-section .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+    justify-content: center;
+}
+
+.verified-by-section [class*="col-"] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.verified-by-section .form-label {
+    color: var(--hospital-blue-600);
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.verified-by-section small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--gray-500);
+    font-size: 0.75rem;
+}
+
+/* ==================== FORM STYLES ==================== */
+.form-label {
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 0.35rem;
+    font-size: 0.85rem;
+    display: block;
+}
+
+.form-label i {
+    color: var(--hospital-blue-600);
+    margin-right: 0.35rem;
+    width: 1rem;
+    text-align: center;
+}
+
+.form-control, .form-select {
+    border: 2px solid var(--gray-200);
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    transition: all 0.2s ease;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--hospital-blue-600);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+    outline: none;
+}
+
+.form-control.is-invalid, .form-select.is-invalid {
+    border-color: var(--error-red);
+    background-image: none;
+}
+
+.form-control.is-invalid:focus, .form-select.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ==================== MODAL STYLES ==================== */
+.modal-dialog {
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - 3.5rem);
+    margin: 1.75rem auto;
+}
+
+.modal-content {
+    border-radius: 1.25rem;
+    border: 2px solid var(--hospital-blue-200);
+    overflow: hidden;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--hospital-blue-600), var(--hospital-blue-700));
+    color: white;
+    border-bottom: none;
+    padding: 1.25rem 1.75rem;
+}
+
+.emergency-modal .modal-header {
+    background: linear-gradient(135deg, var(--warning-orange), #d97706);
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+    transition: all 0.2s ease;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 1.75rem;
+}
+
+.modal-footer {
+    border-top: none;
+    padding: 1.25rem 1.75rem;
+}
+
+/* ==================== MEDICAL RECORDS CONTAINERS ==================== */
+#multiOrganMedicalRecords,
+#emergencyOrganFormsContainer {
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#emergencyFormsHeader {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+/* ==================== FILTER SECTION ==================== */
+.section-card {
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    background: white;
+}
+
+.section-header {
+    background: var(--hospital-blue-50);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 2px solid var(--hospital-blue-200);
+    border-radius: 1rem 1rem 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.filter-section {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.filter-select {
+    min-width: 160px;
+    background-color: white;
+}
+
+.search-input {
+    min-width: 200px;
+}
+
+/* ==================== BUTTON STYLES ==================== */
+.btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+.btn-verify {
+    background: linear-gradient(135deg, var(--success-green), #059669);
+    color: white;
+}
+
+.btn-verify:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    color: white;
+}
+
+.btn-reject {
+    background: linear-gradient(135deg, var(--error-red), #dc2626);
+    color: white;
+}
+
+.btn-reject:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    color: white;
+}
+
+.btn-emergency {
+    background: linear-gradient(135deg, var(--warning-orange), #d97706);
+    color: white;
+}
+
+.btn-emergency:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    color: white;
+}
+
+.btn-hospital {
+    background: linear-gradient(135deg, var(--hospital-blue-600), var(--hospital-blue-700));
+    color: white;
+}
+
+.btn-hospital:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    color: white;
+}
+
+/* ==================== TOAST NOTIFICATION ==================== */
+.custom-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 300px;
+    max-width: 90%;
+    border-radius: 0.75rem;
+    color: white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border: none;
+}
+
+.toast-success {
+    background: linear-gradient(135deg, var(--success-green), #059669) !important;
+}
+
+.toast-error {
+    background: linear-gradient(135deg, var(--error-red), #dc2626) !important;
+}
+
+.toast-warning {
+    background: linear-gradient(135deg, var(--warning-orange), #d97706) !important;
+}
+
+.toast-info {
+    background: linear-gradient(135deg, var(--hospital-blue-600), var(--hospital-blue-700)) !important;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (min-width: 1400px) {
+    .modal-xl {
+        max-width: 1300px;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .modal-xl {
+        max-width: 1140px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .modal-xl {
+        max-width: 960px;
+    }
+}
+
+@media (max-width: 991px) {
+    .modal-dialog {
+        margin: 1rem;
+        max-width: calc(100% - 2rem);
+    }
+    
+    .modal-body {
+        padding: 1.25rem;
+    }
+    
+    .accordion-body {
+        padding: 1.25rem;
+    }
+    
+    .organ-form-card .accordion-body {
+        padding: 1.25rem;
+    }
+    
+    .verified-by-section {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .emergency-profile {
+        padding: 1.25rem;
+    }
+    
+    .applicant-card {
+        padding: 1.25rem;
+    }
+    
+    .modal-dialog {
+        margin: 0.75rem;
+        max-width: calc(100% - 1.5rem);
+    }
+    
+    .modal-header {
+        padding: 1rem 1.25rem;
+    }
+    
+    .modal-body {
+        padding: 1.25rem;
+    }
+    
+    .modal-footer {
+        padding: 1rem 1.25rem;
+    }
+    
+    .accordion-button {
+        padding: 0.875rem 1rem;
+    }
+    
+    .accordion-body {
+        padding: 1.25rem;
+    }
+    
+    .organ-form-card .accordion-button {
+        padding: 0.875rem 1rem;
+    }
+    
+    .organ-form-card .accordion-body {
+        padding: 1.25rem;
+    }
+    
+    .organ-chip {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .verified-by-section {
+        padding: 1.25rem;
+    }
+    
+    .verified-by-section .row {
+        flex-direction: column;
+    }
+    
+    .verified-by-section .col-md-6 {
+        width: 100%;
+        margin-bottom: 0.75rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    
+    .custom-toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        width: calc(100% - 2rem);
+        max-width: none;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 575px) {
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        padding: 1rem;
+    }
+    
+    .filter-section {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    
+    .filter-select,
+    .search-input,
+    .filter-section .btn {
+        width: 100%;
+    }
+    
+    .emergency-profile {
+        padding: 1rem;
+    }
+    
+    .emergency-profile .d-flex {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    
+    .emergency-profile .btn {
+        width: 100%;
+    }
+    
+    .applicant-card {
+        padding: 1rem;
+    }
+    
+    .applicant-card .d-flex.gap-2 {
+        flex-direction: column;
+    }
+    
+    .applicant-card .btn {
+        width: 100%;
+    }
+    
+    .modal-header h5 {
+        font-size: 1rem;
+    }
+    
+    .organ-chips-container {
+        gap: 0.5rem;
+    }
+    
+    .organ-chip {
+        width: calc(50% - 0.25rem);
+        justify-content: center;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+    }
+    
+    .accordion-button {
+        padding: 0.75rem 1rem;
+    }
+    
+    .accordion-body {
+        padding: 1rem;
+    }
+    
+    .organ-form-card .accordion-button {
+        padding: 0.75rem 1rem;
+    }
+    
+    .organ-form-card .accordion-body {
+        padding: 1rem;
+    }
+    
+    .verified-by-section {
+        padding: 1rem;
+    }
+    
+    .form-control, .form-select {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.text-center {
+    text-align: center;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.d-flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+/* ==================== ROW & COLUMN ==================== */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+    justify-content: center;
+}
+
+[class*="col-"] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .col-md-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    
+    .col-md-12 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.organ-form-card {
+    animation: slideDown 0.3s ease;
+}
+
+/* Add to your existing manage_applicants.css file */
+
+/* ==================== NARROWER MODAL STYLES ==================== */
+
+/* Narrower Verify Modal */
+#verifyModal .modal-dialog,
+#emergencyModal .modal-dialog {
+    max-width: 900px; /* Reduced from default modal-xl */
+}
+
+@media (min-width: 1200px) {
+    #verifyModal .modal-dialog,
+    #emergencyModal .modal-dialog {
+        max-width: 900px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    #verifyModal .modal-dialog,
+    #emergencyModal .modal-dialog {
+        max-width: 850px;
+    }
+}
+
+/* Make form rows more compact */
+#verifyModal .row.g-3,
+#emergencyModal .row.g-3 {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+}
+
+#verifyModal [class*="col-"],
+#emergencyModal [class*="col-"] {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+/* Reduce padding in modal body */
+#verifyModal .modal-body,
+#emergencyModal .modal-body {
+    padding: 1.25rem;
+}
+
+/* Make medical record cards more compact */
+#verifyModal .medical-record-card,
+#emergencyModal .medical-record-card {
+    margin-bottom: 0.75rem;
+}
+
+#verifyModal .medical-record-header,
+#emergencyModal .medical-record-header {
+    padding: 0.75rem 1rem;
+}
+
+#verifyModal .p-3,
+#emergencyModal .p-3 {
+    padding: 1rem !important;
+}
+
+/* Make form controls more compact */
+#verifyModal .form-control,
+#verifyModal .form-select,
+#emergencyModal .form-control,
+#emergencyModal .form-select {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+#verifyModal .form-label,
+#emergencyModal .form-label {
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+}
+
+#verifyModal small,
+#emergencyModal small {
+    font-size: 0.7rem;
+}
+
+/* Make verified-by section more compact */
+#verifyModal .verified-by-section,
+#emergencyModal .verified-by-section {
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Reduce spacing between fields */
+#verifyModal .mb-3,
+#emergencyModal .mb-3 {
+    margin-bottom: 0.75rem !important;
+}
+
+#verifyModal .mt-3,
+#emergencyModal .mt-3 {
+    margin-top: 0.75rem !important;
+}
+
+#verifyModal .my-3,
+#emergencyModal .my-3 {
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+}
+
+/* Make applicant details card more compact */
+#verifyModal #applicantDetails .card-body {
+    padding: 1rem;
+}
+
+#verifyModal #applicantDetails .mb-2 {
+    margin-bottom: 0.35rem !important;
+}
+
+#verifyModal #applicantDetails small {
+    font-size: 0.7rem;
+}
+
+#verifyModal #applicantDetails strong {
+    font-size: 0.85rem;
+}
+
+/* Make organ chips more compact for emergency modal */
+#emergencyModal .organ-chips-container {
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+#emergencyModal .organ-chip {
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* Responsive adjustments for narrower modals */
+@media (max-width: 991px) {
+    #verifyModal .modal-dialog,
+    #emergencyModal .modal-dialog {
+        max-width: 80%;
+        margin: 1rem auto;
+    }
+}
+
+@media (max-width: 767px) {
+    #verifyModal .modal-dialog,
+    #emergencyModal .modal-dialog {
+        max-width: 80%;
+        margin: 0.5rem auto;
+    }
+    
+    #verifyModal .modal-body,
+    #emergencyModal .modal-body {
+        padding: 1rem;
+    }
+    
+    #verifyModal .p-3,
+    #emergencyModal .p-3 {
+        padding: 0.75rem !important;
+    }
+}
+
+/* Add to your existing manage_applicants.css file */
+
+/* ==================== REJECTED APPLICANT CARDS - NON-CLICKABLE ==================== */
+
+.applicant-card:not(.clickable-card) {
+    cursor: default;
+    opacity: 0.85;
+    background: linear-gradient(to bottom, #f9fafb, #f3f4f6);
+}
+
+.applicant-card:not(.clickable-card):hover {
+    transform: none;
+    border-color: var(--hospital-blue-200);
+    box-shadow: none;
+}
+
+.applicant-card:not(.clickable-card)::before {
+    display: none;
+}
+
+.applicant-card:not(.clickable-card) .card-click-indicator {
+    display: none;
+}
+
+.applicant-card:not(.clickable-card) .btn-verify,
+.applicant-card:not(.clickable-card) .btn-reject {
+    display: none;
+}
+
+/* Style for disabled buttons on verified/rejected cards */
+.applicant-card .btn-outline-success:disabled,
+.applicant-card .btn-outline-danger:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ==================== MEDICAL RECORD VIEW MODE STYLES ==================== */
+
+.view-mode {
+    display: block;
+    padding: 0.5rem 0;
+}
+
+.record-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--hospital-blue-100);
+}
+
+.record-field:last-child {
+    border-bottom: none;
+}
+
+.record-label {
+    color: var(--gray-600);
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.record-value {
+    font-weight: 600;
+    color: var(--gray-900);
+    font-size: 0.9rem;
+}
+
+/* Edit mode */
+.edit-mode {
+    display: none;
+    padding: 0.5rem 0;
+    background: var(--gray-50);
+    border-radius: 0.5rem;
+}
+
+/* Action buttons for verified records */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.edit-btn {
+    min-width: 70px;
+}
+
+/* Medical record footer */
+.medical-record-footer {
+    padding: 0.75rem 1.25rem;
+    background: var(--gray-50);
+    border-top: 2px solid var(--hospital-blue-200);
+    border-radius: 0 0 0.75rem 0.75rem;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left {
+    color: var(--gray-600);
+}
+
+.footer-right {
+    color: var(--gray-700);
+    text-align: right;
+}
+
+.footer-right strong {
+    color: var(--hospital-blue-700);
+    font-weight: 600;
+}
+
+/* ==================== ORGAN CHIPS - IMPROVED SELECTED STATE ==================== */
+.organ-chip.selected {
+    background: linear-gradient(135deg, var(--hospital-blue-600) 0%, var(--hospital-blue-700) 100%) !important;
+    color: white !important;
+    border-color: var(--hospital-blue-600) !important;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3) !important;
+    transform: translateY(-2px);
+    font-weight: 600;
+}
+
+.organ-chip.selected span {
+    color: white !important;
+}
+
+/* Organ chip hover state */
+.organ-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    border-color: var(--hospital-blue-400);
+}
+
+/* Individual chip colors when selected - all become hospital blue */
+.organ-chip-kidney.selected,
+.organ-chip-liver.selected,
+.organ-chip-heart.selected,
+.organ-chip-lungs.selected,
+.organ-chip-pancreas.selected,
+.organ-chip-cornea.selected {
+    background: linear-gradient(135deg, var(--hospital-blue-600) 0%, var(--hospital-blue-700) 100%) !important;
+    color: white !important;
+    border-color: var(--hospital-blue-600) !important;
+}

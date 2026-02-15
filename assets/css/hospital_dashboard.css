@@ -1,0 +1,782 @@
+/* Hospital Dashboard Specific Styles */
+
+/* Clickable Cards - New hover effect without eye icon */
+.clickable-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background: white;
+}
+
+.clickable-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(2, 132, 199, 0.2);
+    border-color: var(--hospital-blue-500);
+    background: linear-gradient(to bottom, white, var(--hospital-blue-50));
+}
+
+.clickable-card:active {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(2, 132, 199, 0.15);
+}
+
+/* Add a subtle indicator that it's clickable */
+.clickable-card .card-click-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--hospital-blue-400), var(--hospital-blue-600));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.clickable-card:hover .card-click-indicator {
+    transform: scaleX(1);
+}
+
+/* View button styling */
+.view-btn {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.view-btn:hover {
+    background: var(--hospital-blue-500);
+    color: white;
+    border-color: var(--hospital-blue-500);
+    transform: scale(1.05);
+}
+
+.view-btn i {
+    font-size: 0.8rem;
+}
+
+/* BUTTON SIZES - Match original cancel button size */
+.btn-fixed-width,
+.btn.btn-fixed-width,
+button.btn-fixed-width,
+.btn-sm.btn-fixed-width {
+    min-width: 80px !important;
+    width: auto !important;
+    text-align: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.25rem 0.75rem !important;
+}
+
+/* Action buttons in header - keep original flow */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Clickable card header alignment */
+.clickable-card .d-flex.align-items-center {
+    gap: 0.5rem;
+}
+
+/* Medical Records Modal */
+.medical-record-card {
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.medical-record-card:hover {
+    border-color: var(--hospital-blue-400);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+}
+
+.medical-record-header {
+    background: var(--hospital-blue-50);
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid var(--hospital-blue-200);
+    border-radius: 0.75rem 0.75rem 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Organ-specific header colors */
+.organ-kidney .medical-record-header {
+    border-left: 4px solid #ef4444;
+}
+
+.organ-liver .medical-record-header {
+    border-left: 4px solid #8b5cf6;
+}
+
+.organ-heart .medical-record-header {
+    border-left: 4px solid #f59e0b;
+}
+
+.organ-lungs .medical-record-header {
+    border-left: 4px solid #3b82f6;
+}
+
+.organ-pancreas .medical-record-header {
+    border-left: 4px solid #10b981;
+}
+
+.organ-cornea .medical-record-header {
+    border-left: 4px solid #6b7280;
+}
+
+/* Record Fields */
+.record-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--hospital-blue-100);
+}
+
+.record-field:last-child {
+    border-bottom: none;
+}
+
+.record-label {
+    color: var(--gray-600);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.record-value {
+    font-weight: 600;
+    color: var(--gray-900);
+    font-size: 0.95rem;
+}
+
+/* Medical Record Footer */
+.medical-record-footer {
+    padding: 0.75rem 1.25rem;
+    background: var(--gray-50);
+    border-top: 2px solid var(--hospital-blue-200);
+    border-radius: 0 0 0.75rem 0.75rem;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-left {
+    color: var(--gray-600);
+}
+
+.footer-right {
+    color: var(--gray-700);
+    text-align: right;
+}
+
+.footer-right strong {
+    color: var(--hospital-blue-700);
+    font-weight: 600;
+}
+
+/* Status Badges - For organ status display in lists */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+/* Person Status Badges - NEW */
+.person-status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.person-status-badge.status-active {
+    background: rgba(16, 185, 129, 0.15);
+    color: #0b7b5c;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.person-status-badge.status-inactive {
+    background: rgba(107, 114, 128, 0.15);
+    color: #4b5563;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.person-status-badge.status-urgent {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Donor Organ Statuses */
+.status-badge.status-available {
+    background: rgba(16, 185, 129, 0.15);
+    color: #0b7b5c;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-badge.status-not-available {
+    background: rgba(107, 114, 128, 0.15);
+    color: #4b5563;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.status-badge.status-urgent {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-badge.status-waiting {
+    background: rgba(59, 130, 246, 0.15);
+    color: #1e40af;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status-badge.status-donated {
+    background: rgba(139, 92, 246, 0.15);
+    color: #6d28d9;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Recipient Organ Statuses */
+.status-badge.status-received {
+    background: rgba(139, 92, 246, 0.15);
+    color: #6d28d9;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Add Organ Panel */
+.add-organ-panel {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border: 2px solid var(--hospital-blue-300);
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+}
+
+.add-organ-panel-header {
+    background: linear-gradient(135deg, var(--hospital-blue-500) 0%, var(--hospital-blue-600) 100%);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-organ-panel-header h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.add-organ-panel-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.add-organ-panel-body {
+    padding: 1.25rem;
+}
+
+.add-organ-panel-footer {
+    padding: 0.75rem 1.25rem;
+    background: var(--gray-100);
+    border-top: 1px solid var(--hospital-blue-200);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+/* User Avatar Large */
+.user-avatar-large {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--hospital-blue-400) 0%, var(--hospital-blue-600) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2.5rem;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.3);
+}
+
+/* Stat Changes */
+.stat-change {
+    font-size: 0.8125rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 0.5rem;
+}
+
+.stat-change.positive {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.stat-change.neutral {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Section Cards */
+.section-card {
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+}
+
+.section-header {
+    background: var(--hospital-blue-50);
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid var(--hospital-blue-200);
+    border-radius: 1rem 1rem 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Filter Bar - NEW */
+.filter-bar {
+    background: white;
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid var(--hospital-blue-200);
+    border-radius: 1rem 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-weight: 600;
+    color: var(--hospital-blue-800);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.filter-select {
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 0.5rem;
+    padding: 0.375rem 2rem 0.375rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--gray-800);
+    background-color: white;
+    cursor: pointer;
+    min-width: 140px;
+}
+
+.filter-select:focus {
+    border-color: var(--hospital-blue-500);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.filter-search {
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.85rem;
+    min-width: 200px;
+}
+
+.filter-search:focus {
+    border-color: var(--hospital-blue-500);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.btn-filter {
+    background: var(--hospital-blue-50);
+    border: 2px solid var(--hospital-blue-200);
+    color: var(--hospital-blue-700);
+    padding: 0.375rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-filter:hover {
+    background: var(--hospital-blue-100);
+    border-color: var(--hospital-blue-300);
+}
+
+.btn-filter-clear {
+    background: transparent;
+    border: 2px solid var(--gray-200);
+    color: var(--gray-600);
+    padding: 0.375rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-filter-clear:hover {
+    background: var(--gray-100);
+    border-color: var(--gray-300);
+}
+
+/* Custom Scrollbar */
+.scrollable-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable-container::-webkit-scrollbar-track {
+    background: var(--hospital-blue-100);
+    border-radius: 3px;
+}
+
+.scrollable-container::-webkit-scrollbar-thumb {
+    background: var(--hospital-blue-300);
+    border-radius: 3px;
+}
+
+.scrollable-container::-webkit-scrollbar-thumb:hover {
+    background: var(--hospital-blue-400);
+}
+
+/* Modal Customization */
+#medicalRecordsModal .modal-content {
+    border-radius: 1rem;
+    border: 2px solid var(--hospital-blue-200);
+}
+
+#medicalRecordsModal .modal-header {
+    background: linear-gradient(135deg, var(--hospital-blue-500) 0%, var(--hospital-blue-600) 100%);
+    color: white;
+    border-radius: 1rem 1rem 0 0;
+}
+
+/* Remove doctor icon from footer */
+.medical-record-footer i.fa-user-md {
+    display: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .record-field {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+    
+    .record-value {
+        width: 100%;
+    }
+    
+    .edit-input {
+        width: 100%;
+    }
+    
+    .medical-record-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+    
+    .action-buttons {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .btn-fixed-width,
+    .btn.btn-fixed-width,
+    button.btn-fixed-width,
+    .btn-sm.btn-fixed-width {
+        min-width: 70px !important;
+    }
+    
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filter-select,
+    .filter-search {
+        width: 100%;
+        min-width: 100%;
+    }
+    
+    .user-avatar-large {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+    
+    .medical-record-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .footer-right {
+        text-align: left;
+        width: 100%;
+    }
+    
+    .add-organ-panel-footer {
+        flex-direction: column;
+    }
+    
+    .add-organ-panel-footer .btn {
+        width: 100%;
+    }
+}
+
+/* Edit Mode Styles */
+.view-mode {
+    padding: 1rem 1.25rem;
+}
+
+.edit-mode {
+    padding: 1rem 1.25rem;
+    background: var(--gray-50);
+}
+
+.edit-input {
+    width: 200px;
+    padding: 0.375rem 0.75rem;
+    border: 2px solid var(--hospital-blue-200);
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.edit-input:focus {
+    border-color: var(--hospital-blue-500);
+    outline: none;
+    box-shadow: 0 0 0 3px #0284c71a;
+}
+
+/* Expand/Collapse Button Styles - New icons */
+.expand-collapse-btn {
+    color: var(--hospital-blue-600);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    background: transparent;
+    border: none;
+}
+
+.expand-collapse-btn:hover {
+    background: rgba(2, 132, 199, 0.1);
+    transform: scale(1.1);
+}
+
+.expand-collapse-btn i {
+    font-size: 1.1rem;
+    color: var(--hospital-blue-600);
+}
+
+.expand-collapse-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+}
+
+/* Medical Record Header alignment */
+.medical-record-header .d-flex.align-items-center {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Action buttons - only Edit button now */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.action-buttons .btn {
+    min-width: 80px;
+}
+
+/* View/Edit mode visibility */
+.view-mode {
+    display: block;
+    padding: 1rem 1.25rem;
+}
+
+.edit-mode {
+    display: none;
+    padding: 1rem 1.25rem;
+    background: var(--gray-50);
+}
+
+/* Person Status Badges - Updated for only active, inactive, urgent */
+.person-status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.person-status-badge.status-active {
+    background: rgba(16, 185, 129, 0.15);
+    color: #0b7b5c;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.person-status-badge.status-inactive {
+    background: rgba(107, 114, 128, 0.15);
+    color: #4b5563;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.person-status-badge.status-urgent {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Donor Organ Statuses - Removed waiting */
+.status-badge.status-available {
+    background: rgba(16, 185, 129, 0.15);
+    color: #0b7b5c;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-badge.status-not-available {
+    background: rgba(107, 114, 128, 0.15);
+    color: #4b5563;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.status-badge.status-urgent {
+    background: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-badge.status-donated {
+    background: rgba(139, 92, 246, 0.15);
+    color: #6d28d9;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Recipient Organ Statuses */
+.status-badge.status-waiting {
+    background: rgba(59, 130, 246, 0.15);
+    color: #1e40af;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status-badge.status-received {
+    background: rgba(139, 92, 246, 0.15);
+    color: #6d28d9;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* Add to your existing hospital_dashboard.css file */
+
+/* Urgency Badges - New */
+.urgency-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-left: 0.5rem;
+}
+
+.urgency-high {
+    background: rgba(239, 68, 68, 0.2);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.urgency-medium {
+    background: rgba(245, 158, 11, 0.2);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.urgency-low {
+    background: rgba(16, 185, 129, 0.2);
+    color: #065f46;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+/* Organ-specific urgency badge in medical records */
+.medical-record-header .urgency-badge {
+    margin-left: 0.5rem;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+}
+
+/* Filter for urgency */
+.filter-select option[value="high"],
+.filter-select option[value="medium"],
+.filter-select option[value="low"] {
+    font-weight: 500;
+}
+
+/* Urgency indicator in cards */
+.clickable-card .urgency-badge {
+    margin-left: 0.5rem;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+}
+
+/* Person status and urgency in same line */
+.clickable-card .d-flex.justify-content-between.align-items-start {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Responsive adjustments for urgency badges */
+@media (max-width: 768px) {
+    .urgency-badge {
+        margin-left: 0;
+        margin-top: 0.25rem;
+    }
+    
+    .clickable-card .d-flex.justify-content-between.align-items-start {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
